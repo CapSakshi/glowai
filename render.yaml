@@ -13,7 +13,7 @@ services:
         sync: false # User must provide their own MongoDB Atlas URI
       - key: JWT_SECRET
         generateValue: true
-      - key: GEMINI_API_KEY
-        sync: false # User must provide their own Gemini API key
+      - key: OPENAI_API_KEY
+        sync: false # User must provide their own OpenAI API key
       - key: CLIENT_URL
         value: https://glowai.onrender.com # Change this after initial deploy
