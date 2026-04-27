@@ -1,0 +1,225 @@
+/* ============================================
+   GlowAI Design System — Luxury Organic Aesthetic
+   ============================================ */
+
+:root {
+  /* Light Mode */
+  --bg: #faf8f5;
+  --bg-2: #f4f1ec;
+  --bg-3: #ede8e0;
+  --surface: #ffffff;
+  --surface-2: #faf8f5;
+  --border: #e8e2d9;
+  --border-2: #d4ccc0;
+
+  --text: #1c1a17;
+  --text-2: #4a4540;
+  --text-3: #8a8078;
+  --text-4: #b8b0a4;
+
+  --rose: #c4856a;
+  --rose-light: #f0d8cc;
+  --rose-dark: #a06850;
+  --sage: #7a9e8a;
+  --sage-light: #d4e8dc;
+  --sage-dark: #5a7e6a;
+  --gold: #c9a96e;
+  --gold-light: #f0e4cc;
+  --blush: #f5e8e0;
+
+  --accent: var(--rose);
+  --accent-light: var(--rose-light);
+  --accent-dark: var(--rose-dark);
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 4px rgba(60,40,20,0.06);
+  --shadow: 0 4px 20px rgba(60,40,20,0.08);
+  --shadow-lg: 0 12px 48px rgba(60,40,20,0.12);
+  --shadow-xl: 0 24px 80px rgba(60,40,20,0.16);
+
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --sidebar-w: 260px;
+}
+
+[data-theme="dark"] {
+  --bg: #141210;
+  --bg-2: #1c1916;
+  --bg-3: #252118;
+  --surface: #1e1b17;
+  --surface-2: #252118;
+  --border: #332e26;
+  --border-2: #403a30;
+
+  --text: #f0ebe4;
+  --text-2: #c8c0b4;
+  --text-3: #8a8078;
+  --text-4: #5a5448;
+
+  --rose: #d4967c;
+  --rose-light: #3a2418;
+  --rose-dark: #e8b09a;
+  --sage: #8ab49a;
+  --sage-light: #1a2e24;
+  --gold: #d4b47e;
+  --blush: #2a1e18;
+  --gold-light: #2a2210;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s, color 0.3s;
+}
+
+#root { height: 100%; min-height: 100vh; }
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; border: none; background: none; font-family: var(--font-body); }
+input, textarea, select { font-family: var(--font-body); }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-4); }
+
+/* ── Typography ── */
+.font-display { font-family: var(--font-display); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; }
+
+/* ── Animations ── */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideRight { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shimmer { 0% { background-position: -800px 0; } 100% { background-position: 800px 0; } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes floatUp { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+.animate-fade { animation: fadeIn 0.4s ease forwards; }
+.animate-slide { animation: slideRight 0.4s ease forwards; }
+
+/* ── Skeleton ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-2) 25%, var(--bg-3) 50%, var(--bg-2) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius);
+}
+
+/* ── Spinner ── */
+.spinner {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 14px; font-weight: 500; padding: 10px 20px;
+  border-radius: var(--radius-full); transition: var(--transition);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--accent); color: #fff;
+  box-shadow: 0 2px 12px rgba(196, 133, 106, 0.3);
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(196, 133, 106, 0.4); }
+.btn-ghost { background: transparent; color: var(--text-2); border: 1px solid var(--border); }
+.btn-ghost:hover { background: var(--bg-2); border-color: var(--border-2); }
+.btn-rose { background: var(--rose-light); color: var(--rose-dark); }
+.btn-rose:hover { background: var(--rose); color: white; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Inputs ── */
+.input {
+  width: 100%; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 16px; font-size: 14px;
+  color: var(--text); outline: none; transition: var(--transition);
+}
+.input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(196, 133, 106, 0.12); }
+.input::placeholder { color: var(--text-4); }
+
+/* ── Tags ── */
+.tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 500; padding: 4px 10px;
+  border-radius: var(--radius-full); background: var(--bg-2); color: var(--text-3);
+  border: 1px solid var(--border);
+}
+.tag-rose { background: var(--rose-light); color: var(--rose-dark); border-color: transparent; }
+.tag-sage { background: var(--sage-light); color: var(--sage-dark); border-color: transparent; }
+.tag-gold { background: var(--gold-light); color: var(--gold); border-color: transparent; }
+
+/* ── Cards ── */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); padding: 24px;
+  transition: var(--transition);
+}
+.card-hover:hover { border-color: var(--border-2); box-shadow: var(--shadow); transform: translateY(-2px); }
+
+/* ── Layout ── */
+.app-layout { display: flex; height: 100vh; overflow: hidden; }
+.main-content { flex: 1; overflow-y: auto; min-width: 0; }
+
+/* ── Prose for AI markdown ── */
+.prose { line-height: 1.75; color: var(--text-2); }
+.prose p { margin-bottom: 0.75em; }
+.prose p:last-child { margin-bottom: 0; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { padding-left: 1.25em; margin-bottom: 0.75em; }
+.prose li { margin-bottom: 0.25em; }
+.prose h1, .prose h2, .prose h3 { font-family: var(--font-display); color: var(--text); margin: 1em 0 0.5em; }
+.prose code { background: var(--bg-2); padding: 1px 6px; border-radius: 4px; font-size: 0.875em; }
+
+/* ── Typing dots ── */
+.typing-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); animation: pulse 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ── Confidence bar ── */
+.confidence-bar { height: 4px; background: var(--bg-3); border-radius: 2px; overflow: hidden; }
+.confidence-fill { height: 100%; border-radius: 2px; transform-origin: left; animation: grow 0.8s ease forwards; }
+
+/* ── Toast notification ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: var(--text); color: var(--bg); padding: 12px 20px;
+  border-radius: var(--radius); font-size: 14px; font-weight: 500;
+  box-shadow: var(--shadow-xl); animation: fadeUp 0.3s ease;
+}
+.toast-success { background: var(--sage); }
+.toast-error { background: #c45a5a; color: white; }
+
+@media (max-width: 768px) {
+  .app-layout { flex-direction: column; }
+  :root { --sidebar-w: 100%; }
+}

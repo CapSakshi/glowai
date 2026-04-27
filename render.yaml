@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: glowai
+    env: node
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 5000
+      - key: MONGODB_URI
+        sync: false # User must provide their own MongoDB Atlas URI
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false # User must provide their own Gemini API key
+      - key: CLIENT_URL
+        value: https://glowai.onrender.com # Change this after initial deploy
